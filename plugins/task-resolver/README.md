@@ -51,6 +51,7 @@ go                                   # or answer by number: "Q1: A, Q3: default"
 | Command | What it does |
 |---|---|
 | `/task-resolver:setup` | Create the folder tree and detect the stack into `workframe/project.md` |
+| `/task-resolver:ack [paths] [--refresh]` | Acknowledge the project: scan the source, confirm the findings with you, then package the project's knowledge into `docs/` (`CONTEXT.md`, `PROJECT.md`, `ARCHITECTURE.md`, `CODEMAP.md`, `DOMAIN.md`, `DEVELOPMENT.md`) as context for every later task |
 | `/task-resolver:start [slug]` | Intake, requirements snapshot, discussion; stops at **G1** |
 | `/task-resolver:plan [--html \| --artifact] [--interact] [--diagram <list>]` | Plan from the decisions; stops at **G2**. `--html`: HTML view (html-plan plugin, see below). `--artifact`: one Claude artifact per sub-task plus an overview. `--interact`: interactive view, with `--html` or `--artifact` only. `--diagram flow,sequence,erd,…`: the diagrams every sub-task carries |
 | `/task-resolver:apply [follow-up]` | Implement sub-task by sub-task, with baseline, a minimal review after each sub-task, logs, CI-equivalent checks and verification |

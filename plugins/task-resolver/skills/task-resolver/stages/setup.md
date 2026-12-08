@@ -19,6 +19,7 @@ mkdir -p .claude/workflows/task-logs \
 ├── config.json             stages to run + installed plugins / MCPs / skills
 ├── task-logs/              archived tasks, one folder each
 ├── scripts/                one-off verification scripts
+├── ack/                    /task-resolver:ack working files (appears on its first run)
 ├── workframe/              the user's inputs
 │   ├── README.md           what goes where (created below)
 │   ├── project.md          the project profile (created below)

@@ -1,6 +1,6 @@
 # Stage 8: code review (`/task-resolver:review`)
 
-1. **Independent pass.** Run the `code-review` skill at high effort over the task's change set. If it isn't available, have a fresh subagent review the diff for correctness bugs, and say so in the index.
+1. **Independent pass.** Run the `code-review` skill at high effort over the task's change set (files carrying the `task-resolver:ack` marker are project docs and stay out of it). If it isn't available, have a fresh subagent review the diff for correctness bugs, and say so in the index.
 2. **Your own pass**, for what a static review can't see:
    - behaviour in the running system, and resource counts (queries, requests, allocations) where they matter;
    - interaction with neighbours: global event or key handlers, middleware, caches, client-side navigation and restore, concurrent callers;

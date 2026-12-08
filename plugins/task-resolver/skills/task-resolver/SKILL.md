@@ -1,6 +1,6 @@
 ---
 name: task-resolver
-description: Gated, logged task workflow for any language or framework — requirements → discuss → plan → implement → test → audit → code review → feedback → archive — with a live STATUS.md checkpoint in `.claude/workflows/workspace/`, a per-repo project profile for build/test/lint commands, and verified archiving to `.claude/workflows/task-logs/`. Use when the user runs any `/task-resolver:*` command, answers a pending task gate, or asks to start, continue, plan, implement, test, review, archive or resume a task from `.claude/workflows/workframe/requirements/`.
+description: Gated, logged task workflow for any language or framework — requirements → discuss → plan → implement → test → audit → code review → feedback → archive — with a live STATUS.md checkpoint in `.claude/workflows/workspace/`, a per-repo project profile for build/test/lint commands, and verified archiving to `.claude/workflows/task-logs/`. Also acknowledges a project with `/task-resolver:ack`, which scans the source, confirms it with the user, and packages it into `docs/`. Use when the user runs any `/task-resolver:*` command, answers a pending task gate or a pending project-acknowledgement confirmation (`.claude/workflows/ack/STATE.md`), or asks to start, continue, plan, implement, test, review, archive or resume a task from `.claude/workflows/workframe/requirements/`.
 argument-hint: "[stage] [notes]"
 ---
 
@@ -24,6 +24,7 @@ It works on any stack. It never hard-codes a build, test or lint command: it rea
 | Feedback | `.claude/workflows/workframe/feedbacks/` | user (read only) |
 | Workspace | `.claude/workflows/workspace/` | this skill |
 | Archive | `.claude/workflows/task-logs/<YYYY-MM-DD>-<slug>/` | this skill |
+| Project docs | `docs/` at the repo root (entry: `docs/CONTEXT.md`); working files in `.claude/workflows/ack/` | the user. `/task-resolver:ack` writes only the files carrying its marker ([stages/ack.md](stages/ack.md)). Context for every task, never evidence |
 | One-off scripts | the profile's scripts folder, default `.claude/workflows/scripts/` | this skill |
 
 Treat `.claude/workflows/` as untracked (most repos gitignore it), so anything deleted there is gone for good. Nothing in the workspace is deleted except by `archive`, and only after the copy is verified.
@@ -74,12 +75,14 @@ intake ─► discuss ─►⛩G1─► plan ─►⛩G2─► implement ─► 
 | — | Resume / adopt | `/task-resolver:resume` | [stages/resume.md](stages/resume.md) | workspace restored, STATUS rebuilt |
 | — | Status | `/task-resolver:status` | [stages/status.md](stages/status.md) | read-only report |
 | — | Drive | `/task-resolver:next` | **Router** below | runs stages until the next gate |
+| — | Acknowledge the project | `/task-resolver:ack [paths] [--refresh]` | [stages/ack.md](stages/ack.md) | source scanned, findings confirmed by the user, knowledge packaged into `docs/`. Not a task stage |
 | — | Setup | `/task-resolver:setup` | [stages/setup.md](stages/setup.md) | folder tree exists and the project profile is drafted |
 
 ## Router (`/task-resolver:next`, and any turn in which this skill is loaded)
 
 0. Read the workflow config ([references/config.md](references/config.md)). Stages it leaves out are skipped, and "continue to `<stage>`" in any playbook means the next stage included for this task (STATUS → *Stages*). Before using an extra plugin, MCP server or skill, check the config's lists, and use the fallback when the extra isn't available.
    - **`/task-resolver:draw-diagrams` is outside the steps below.** Follow [stages/draw-diagrams.md](stages/draw-diagrams.md) and nothing else: it works with no task at all (it doesn't start an intake), and while a gate is waiting (it doesn't answer the gate, which is still waiting afterwards). It never changes the stage.
+   - **`/task-resolver:ack` is outside the steps below too.** Follow [stages/ack.md](stages/ack.md): it needs no task and leaves a task in progress alone. Its confirmation is tracked in `.claude/workflows/ack/STATE.md`, not in STATUS. While that confirmation is waiting and no task gate is, a message that answers it continues the ack.
 1. Read `workspace/STATUS.md`.
    - Missing, and the workspace has files: the task was started by hand or by another tool. Follow **Adopt** in [stages/resume.md](stages/resume.md).
    - Missing, and the workspace is empty (or `.claude/workflows/` doesn't exist): run [stages/start.md](stages/start.md), which runs setup first if needed.
@@ -175,7 +178,7 @@ Users often ask for more after the plan's sub-tasks are done; one past task pick
 ## Files
 
 - [stages/](stages/): one playbook per command
-- [templates/](templates/): one skeleton per workspace file
+- [templates/](templates/): one skeleton per workspace file, and `templates/docs/` for the project docs `ack` writes
 - [rules/](rules/index.md): built-in coding rules (SOLID/ACID, reuse first, styling, no fat units, framework practices)
 - [scripts/detect-stack.sh](scripts/detect-stack.sh): detects languages, frameworks, package managers and suggested commands (monorepo-aware) to seed the project profile
 - [scripts/archive-check.sh](scripts/archive-check.sh): copy check and link check that `archive` runs before clearing

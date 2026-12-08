@@ -1,6 +1,6 @@
 # Stage 7: security audit (`/task-resolver:audit`)
 
-**Scope:** the change set only. That means the working-tree diff (where git reads are allowed) plus every new file listed in `implementation/index.md`. Pre-existing issues are out of scope; record any you notice as side findings.
+**Scope:** the change set only. That means the working-tree diff (where git reads are allowed) plus every new file listed in `implementation/index.md`. Files carrying the `task-resolver:ack` marker are project docs, not part of the change set ([ack.md](ack.md#how-tasks-use-the-docs)). Pre-existing issues are out of scope; record any you notice as side findings.
 
 1. Run a focused security review of that scope. Use the first one available, and record which one ran:
    1. a `security-audit` skill, if the workflow config lists one, or one is installed (then add it to the config);
