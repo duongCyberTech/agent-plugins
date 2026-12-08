@@ -1,0 +1,13 @@
+{
+  "name": "task-resolver",
+  "displayName": "Task Resolver",
+  "version": "2.2.0",
+  "description": "Gated, logged task workflow for any stack: requirements, discussion, plan, implementation, tests, audit, code review, feedback and a verified archive.",
+  "suggestedPrompts": [
+    "Use the task-resolver skill to set up this repo",
+    "Use the task-resolver skill to start the task in the requirements folder",
+    "Use the task-resolver skill to continue to the next gate"
+  ],
+  "author": { "name": "Mai Dang Duong", "email": "maidangduong92tn@gmail.com" },
+  "keywords": ["workflow", "task", "planning", "code-review", "testing", "audit", "polyglot"]
+}

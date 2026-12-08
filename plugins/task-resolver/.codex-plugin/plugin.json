@@ -1,0 +1,21 @@
+{
+  "name": "task-resolver",
+  "version": "2.2.0",
+  "description": "Gated, logged task workflow for any language or framework: requirements → discuss → plan → implement → test → audit → code review → feedback → archive, with a live STATUS checkpoint, a detected per-repo project profile, and verified archiving.",
+  "author": { "name": "Mai Dang Duong", "email": "maidangduong92tn@gmail.com" },
+  "keywords": ["workflow", "task", "planning", "code-review", "testing", "audit", "polyglot"],
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Task Resolver",
+    "shortDescription": "Gated, logged task workflow",
+    "longDescription": "Runs a coding task through a gated, logged workflow, from requirement to reviewed, tested and archived change. Three approval gates, a file for every stage, a live STATUS checkpoint, and build, test and lint commands read from a project profile that is detected once per repo.",
+    "developerName": "Mai Dang Duong",
+    "category": "Developer Tools",
+    "capabilities": ["Interactive", "Read", "Write"],
+    "defaultPrompt": [
+      "Use the task-resolver skill to set up this repo.",
+      "Use the task-resolver skill to start the task in the requirements folder.",
+      "Use the task-resolver skill to continue to the next gate."
+    ]
+  }
+}

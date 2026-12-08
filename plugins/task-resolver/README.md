@@ -33,8 +33,28 @@ or from a shell: `claude plugin marketplace add duongCyberTech/task-resolver && 
 From a local checkout instead: `claude plugin marketplace add /path/to/task-resolver`, or for one session
 only, `claude --plugin-dir /path/to/task-resolver`.
 
-Updates: bump `version` in `.claude-plugin/plugin.json` and push; users get it with
+Updates: bump `version` in `.claude-plugin/plugin.json`, `.antigravity-plugin/plugin.json`,
+`.codex-plugin/plugin.json` and `package.json` (the linter fails when they differ) and push; Claude Code users get it with
 `claude plugin marketplace update duongcybertech` (or `/plugin`), then `claude plugin update task-resolver@duongcybertech`.
+
+### Antigravity, Codex and OpenCode
+
+The same folder installs into three other agents. Each reads its own manifest:
+
+| Agent | Manifest | Install |
+|---|---|---|
+| Antigravity | `.antigravity-plugin/plugin.json` | from a checkout: `agy plugin install /path/to/task-resolver` (check it first with `agy plugin validate /path/to/task-resolver`) |
+| Codex | `.codex-plugin/plugin.json`, listed in `.agents/plugins/marketplace.json` | `codex plugin marketplace add /path/to/task-resolver` (or the `owner/repo` that holds it), then install **Task Resolver** from the plugin list in the app |
+| OpenCode | none needed: OpenCode reads skill folders directly | add the skills folder to `opencode.json`: `"skills": ["/path/to/task-resolver/skills"]`, then restart.<br>Alternative: load the folder as a plugin, `"plugins": ["/path/to/task-resolver"]` (`package.json` → `.opencode/plugins/task-resolver.js`), which registers the same folder |
+
+These agents get the skill, not the slash commands. Ask for a stage in words instead: "use the
+task-resolver skill to set up this repo", "task-resolver plan", "task-resolver next". The skill maps the
+stage to its playbook. Two more differences from Claude Code:
+
+- The commands' git deny rules aren't enforced by the agent. The skill is told to keep to them, but nothing blocks a state-changing git command.
+- Install the whole plugin folder, not only `skills/task-resolver/`: the skill uses `tools/checks.py` and the default `config.json` from the plugin root.
+
+The workflow's files stay in `.claude/workflows/` in every agent.
 
 ## Quick start
 
@@ -171,7 +191,8 @@ to take the baseline and to run tests, lint and CI-equivalent checks one at a ti
 
 Runs `claude plugin validate --strict`, `bash -n` and shellcheck (when installed: `pip install shellcheck-py`),
 then checks permission rules in command frontmatter, links and anchors, `/task-resolver:*` references, stage
-numbering, path variables and the `config.json` schema.
+numbering, path variables, the `config.json` schema, and that the Antigravity, Codex and OpenCode manifests carry
+the same name and version as `.claude-plugin/plugin.json`.
 
 Requirements: `bash` and `python3` (archive link check, `tools/checks.py`). `sha256sum` or `shasum` is needed for the
 archive copy check; both work on Linux and macOS.

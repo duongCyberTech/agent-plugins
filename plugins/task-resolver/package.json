@@ -1,0 +1,8 @@
+{
+  "name": "task-resolver",
+  "version": "2.2.0",
+  "description": "Task Resolver: a gated, logged task workflow skill for coding agents",
+  "type": "module",
+  "main": ".opencode/plugins/task-resolver.js",
+  "keywords": ["skills", "workflow", "task", "planning", "code-review", "testing", "audit"]
+}

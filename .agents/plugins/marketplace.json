@@ -1,0 +1,12 @@
+{
+  "name": "agent-plugins",
+  "interface": { "displayName": "Agent Plugins" },
+  "plugins": [
+    {
+      "name": "task-resolver",
+      "source": { "source": "local", "path": "./plugins/task-resolver" },
+      "policy": { "installation": "AVAILABLE", "authentication": "ON_INSTALL" },
+      "category": "Developer Tools"
+    }
+  ]
+}

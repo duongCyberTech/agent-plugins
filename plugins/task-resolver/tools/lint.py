@@ -108,6 +108,26 @@ def manifests():
             report("WARN", pj, None, "version is not semver")
     except (OSError, ValueError) as e:
         report("ERROR", pj, None, f"invalid JSON: {e}")
+        data = {}
+
+    # Manifests for the other agents: each must parse and carry the same name and version.
+    for rel in (".antigravity-plugin/plugin.json", ".codex-plugin/plugin.json", "package.json"):
+        other = ROOT / rel
+        try:
+            od = json.loads(other.read_text(encoding="utf-8"))
+        except (OSError, ValueError) as e:
+            report("ERROR", other, None, f"invalid JSON: {e}")
+            continue
+        for key in ("name", "version"):
+            if od.get(key) != data.get(key):
+                report("ERROR", other, None, f"{key} {od.get(key)!r} differs from .claude-plugin/plugin.json ({data.get(key)!r})")
+    mj = ROOT / ".agents" / "plugins" / "marketplace.json"
+    try:
+        names = [p.get("name") for p in json.loads(mj.read_text(encoding="utf-8")).get("plugins", [])]
+        if data.get("name") not in names:
+            report("ERROR", mj, None, f"no plugin entry named {data.get('name')!r}")
+    except (OSError, ValueError) as e:
+        report("ERROR", mj, None, f"invalid JSON: {e}")
 
     cj = ROOT / "config.json"
     try:
