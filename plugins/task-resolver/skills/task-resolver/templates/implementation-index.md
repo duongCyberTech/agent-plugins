@@ -2,6 +2,8 @@
 
 ## Baseline (before the first edit, <date>)
 
+<the table `checks.py baseline` printed, or filled by hand. Store: [checks/](checks/)>
+
 | Check | Result |
 |---|---|
 | `<test command> <file>` | <runs, failures — which ones> |
@@ -10,11 +12,11 @@
 
 ## Logs
 
-| # | Sub-task | Log | Branch | Deviations from plan |
-|---|---|---|---|---|
-| 1 | <title> | [01-<slug>.md](01-<slug>.md) | `<branch>` | <none / short> |
-| — | Dev verification | [NN-dev-verification.md](NN-dev-verification.md) | `<branch>` | |
-| — | Follow-up: <…> | [NN-followup-<slug>.md](NN-followup-<slug>.md) | `<branch>` | |
+| # | Sub-task | Log | Branch | Review | Deviations from plan |
+|---|---|---|---|---|---|
+| 1 | <title> | [01-<slug>.md](01-<slug>.md) | `<branch>` | <reviewer · n findings: n fixed, n noted, n rejected> | <none / short> |
+| — | Dev verification | [NN-dev-verification.md](NN-dev-verification.md) | `<branch>` | — | |
+| — | Follow-up: <…> | [NN-followup-<slug>.md](NN-followup-<slug>.md) | `<branch>` | <…> | |
 
 ## Files
 

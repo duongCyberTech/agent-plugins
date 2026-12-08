@@ -96,7 +96,8 @@ End the turn with the gate block:
 6. Mark affected scenarios **stale** in `testing/scenarios/index.md`, and apply the approved edits to their steps.
 7. Re-render the views STATUS → *Plan format* names, with the same interactivity and diagram list:
    - `html`: re-render the HTML ([plan.md](plan.md#render-the-html-after-the-markdown-plan-is-written)), keeping the previous rendering in `planning/html/v<N>/`;
-   - `artifact`: republish each changed page to its same URL ([plan.md](plan.md#artifact-plan---artifact)).
+   - `artifact`: republish each changed page to its same URL ([plan.md](plan.md#artifact-plan---artifact));
+   - archify diagrams (`planning/diagrams/` exists): redraw the ones whose sub-task changed, keeping each previous drawing as `v<N>/` ([draw-diagrams.md](draw-diagrams.md#draw)). If archify is no longer available, mark those rows *stale (R<NN>)* in `planning/diagrams/index.md` instead.
 
    A revision that changes the diagram list (`/task-resolver:update --diagram …`) redraws every sub-task's *Diagrams* section.
 

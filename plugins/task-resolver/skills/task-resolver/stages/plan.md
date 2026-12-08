@@ -116,17 +116,34 @@ every sub-task page.
    and write the markdown plan only.
 2. **Follow the tool's own rules.** Load the design skill it requires before writing a page, and the
    capabilities skill if `--interact` stores review notes (below).
-3. **Write the page sources** under `planning/artifacts/`: `index.html` (the overview) and
+3. **Draw the diagrams with archify, when it is available** ([draw-diagrams.md](draw-diagrams.md#is-archify-available)).
+   For every diagram the pages will carry (each sub-task's *Diagrams* list, and the overview's *Shape of the
+   change*), follow that playbook's *Draw* section: candidate, `finalize`, then `export-svg`, all under
+   `planning/diagrams/`. This happens after the markdown plan is written, from its Mermaid blocks.
+   - **Not available:** draw the diagrams as SVG yourself, as before, and add one line to the G2 gate block:
+     "Diagrams are plain SVG. With the archify skill installed they would be validated and explorable", with
+     the install command from [draw-diagrams.md](draw-diagrams.md#is-archify-available). Recommend it once
+     per task, and never install it yourself.
+   - **One diagram fails** archify's checks after its repair limit: that diagram falls back to plain SVG
+     from the Mermaid block, the page says so in its caption, and the rest carry on. G2 never waits on a diagram.
+4. **Write the page sources** under `planning/artifacts/`: `index.html` (the overview) and
    `NN-<slug>.html` per sub-task, each rendered from the matching markdown file, diagrams included. Keep
    them in the workspace so the archive holds the plan offline.
-4. **Publish** the sub-task pages first, then the overview with their URLs as links. Titles:
+   - An archify diagram goes in as its exported SVG, **inlined** (`<name>-light.svg` and `<name>-dark.svg`,
+     switched with the page's theme). The SVGs carry no scripts and load nothing.
+   - The explorable HTML stays in `planning/diagrams/`. With `--interact`, also publish it as its own private
+     page (`Plan NN — <diagram> diagram`) and link it under the inlined picture, if the Artifact tool's page
+     rules accept the file as it is. If they don't, keep the inlined SVG only. Never edit archify's output to
+     make it pass.
+5. **Publish** the sub-task pages first, then the overview with their URLs as links. Titles:
    `Plan NN — <sub-task title>` and `Plan — <task title>`.
-5. **Record the URLs** in `planning/index.md` → *Views* (one row per page) and the overview URL in STATUS.
-6. **Content rules.** Pages carry the plan only: no secrets, credentials, `.env` values, customer data or
+6. **Record the URLs** in `planning/index.md` → *Views* (one row per page) and the overview URL in STATUS.
+7. **Content rules.** Pages carry the plan only: no secrets, credentials, `.env` values, customer data or
    dev-data dumps (non-negotiable 5). Artifacts start private. Never share one, or change who can see it,
    unless the user asks.
-7. **Keep them current.** After the plan review or a revision, republish each changed page to its **same
-   URL** (the artifact keeps its own version history) and update its source file. A dropped sub-task's page
+8. **Keep them current.** After the plan review or a revision, republish each changed page to its **same
+   URL** (the artifact keeps its own version history) and update its source file. Redraw the diagrams the
+   change touched first, keeping each previous drawing as `v<N>/`. A dropped sub-task's page
    is updated to say *dropped (R<NN>)*, not deleted.
 
 If publishing fails part-way, keep the markdown plan, list the pages that did publish, note the failure
@@ -166,9 +183,16 @@ sub-task has one `flow` diagram.
 | `component` | components and services, and which ones the sub-task changes | `flowchart LR` with subgraphs |
 | `dataflow` | where data comes from, how it is transformed, and where it is stored | `flowchart LR` |
 | `deployment` | where things run: processes, containers, queues, environments | `flowchart` with subgraphs |
+| `tree` | containment: module trees, feature breakdowns | `flowchart TD` |
+| `timeline` | when things happen, in order: rollout steps, a migration's phases | `timeline` |
+| `waterfall` | where the time goes: span durations and nesting of one request or job | `gantt` |
 
 - **In markdown** each diagram is a fenced ```` ```mermaid ```` block under its own heading, which renders on
   GitHub and stays diff-able. **In HTML and artifacts** the same diagram is drawn as a rendered SVG.
+- **With the archify skill**, the same diagrams can be drawn as validated, explorable HTML:
+  `/task-resolver:draw-diagrams [list]` at any time ([draw-diagrams.md](draw-diagrams.md)), and automatically
+  inside `--artifact` pages. Archify is optional. Without it the Mermaid blocks and plain SVG are the whole
+  story, and the playbook recommends the install without doing it.
 - **Real names only.** Every node is a real file, function, table, endpoint or service from the code (or a
   new one the sub-task creates, marked *new*), so the diagram can be checked against the plan text.
 - **A diagram that doesn't apply** to a sub-task (an `erd` when no data changes) is written as

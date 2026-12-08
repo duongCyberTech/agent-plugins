@@ -75,6 +75,8 @@ Known integrations, and the fallback each stage uses when one isn't there:
 | skill | `security-audit` | `audit` | built-in `security-review`, then a checklist pass |
 | skill | `code-review` (built in) | `code review` | fresh-subagent review |
 | plugin | `understand-anything@understand-anything` | `discuss`, `plan` (code graph) | plain search |
+| skill | `archify` | `draw-diagrams`, `plan --artifact` (diagrams) | Mermaid blocks in markdown, plain SVG in views. The playbook recommends the install and never runs it |
+| plugin | `superpowers` (any marketplace) | `implement`: the review after each sub-task (`superpowers:requesting-code-review`) | the same brief sent to a fresh subagent, then a self-review marked *not independent* |
 
 Rules:
 1. **Before using an extra**, check the config. If it's listed, use it. If it turns out to be

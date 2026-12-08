@@ -53,11 +53,12 @@ go                                   # or answer by number: "Q1: A, Q3: default"
 | `/task-resolver:setup` | Create the folder tree and detect the stack into `workframe/project.md` |
 | `/task-resolver:start [slug]` | Intake, requirements snapshot, discussion; stops at **G1** |
 | `/task-resolver:plan [--html \| --artifact] [--interact] [--diagram <list>]` | Plan from the decisions; stops at **G2**. `--html`: HTML view (html-plan plugin, see below). `--artifact`: one Claude artifact per sub-task plus an overview. `--interact`: interactive view, with `--html` or `--artifact` only. `--diagram flow,sequence,erd,…`: the diagrams every sub-task carries |
-| `/task-resolver:apply [follow-up]` | Implement sub-task by sub-task, with baseline, logs, CI-equivalent checks and verification |
+| `/task-resolver:apply [follow-up]` | Implement sub-task by sub-task, with baseline, a minimal review after each sub-task, logs, CI-equivalent checks and verification |
 | `/task-resolver:test` | Write scenarios (stops at **G3**), then run and log them |
 | `/task-resolver:audit` | Security review of the change set |
 | `/task-resolver:review` | Code review, reproduce each finding, fix what is in scope; stops at the feedback gate |
 | `/task-resolver:feedback [reloop\|end]` | Reloop with your feedback, or end the task |
+| `/task-resolver:draw-diagrams [list] [--subtask <NN,…> \| --overview]` | Draw the listed diagrams (`flow,sequence,erd,architecture,…`) with the archify skill, as explorable HTML plus SVG in `planning/diagrams/`. A view: no gate. Recommends the install if archify isn't there |
 | `/task-resolver:update [change] [files…]` | Revise the plan coherently (rework and stale scenarios marked) |
 | `/task-resolver:archive [slug]` | Archive to `task-logs/`, verify, clear the workspace |
 | `/task-resolver:resume [folder]` | Restore an archived task, or adopt a hand-started workspace |
@@ -145,6 +146,8 @@ None of these is required. The workflow falls back to something else when one is
 | Playwright MCP | Driving web UIs, screenshots, HTML mockups | `claude mcp add playwright npx @playwright/mcp@latest` | HTTP requests, or the project's own e2e runner |
 | Security audit skill | `/task-resolver:audit` | `npx skills add https://github.com/cloudflare/security-audit-skill --skill security-audit` | built-in `/security-review`, then a checklist pass |
 | `code-review` skill | `/task-resolver:review` | built into Claude Code | fresh-subagent review |
+| `archify` skill | `/task-resolver:draw-diagrams [list]`: validated, explorable HTML diagrams in `planning/diagrams/`; also draws the diagrams in `/task-resolver:plan --artifact` pages | recommended when you first need it, never installed for you:<br>`npx -y skills@latest add https://archify.si --skill archify --agent claude-code`<br>(needs `node`; see the [archify README](https://github.com/tt-a1i/archify)) | Mermaid blocks in the markdown plan, plain SVG in views |
+| `superpowers` plugin | the minimal review after each sub-task in `/task-resolver:apply` (`superpowers:requesting-code-review`) | `/plugin install superpowers` | the same brief sent to a fresh subagent |
 | ffmpeg | Frames from screen recordings | your package manager | ask for stills |
 | Code graph tools (`understand-anything` plugin, `graphify`) | Faster discussion on large codebases | understand-anything:<br>`/plugin install understand-anything`<br>graphify:<br>`pipx install graphifyy`<br>`graphify install` | plain search |
 
@@ -161,9 +164,13 @@ None of these is required. The workflow falls back to something else when one is
 python3 tools/lint.py            # add --strict to fail on warnings too
 ```
 
+`tools/checks.py` is not a development tool: the workflow itself calls it during `/task-resolver:apply`
+to take the baseline and to run tests, lint and CI-equivalent checks one at a time against it
+(`python3 tools/checks.py --help`).
+
 Runs `claude plugin validate --strict`, `bash -n` and shellcheck (when installed: `pip install shellcheck-py`),
 then checks permission rules in command frontmatter, links and anchors, `/task-resolver:*` references, stage
 numbering, path variables and the `config.json` schema.
 
-Requirements: `bash` and `python3` (archive link check). `sha256sum` or `shasum` is needed for the
+Requirements: `bash` and `python3` (archive link check, `tools/checks.py`). `sha256sum` or `shasum` is needed for the
 archive copy check; both work on Linux and macOS.

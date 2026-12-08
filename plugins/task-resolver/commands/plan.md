@@ -46,10 +46,10 @@ Then follow `${CLAUDE_PLUGIN_ROOT}/skills/task-resolver/stages/plan.md`:
 
 - `--html` and `--artifact` are alternatives. If both are given, ask which one (HTML file / Claude artifact / Markdown only).
 - `--interact` needs `--html` or `--artifact`. On its own, say it's ignored and write the markdown plan.
-- `--diagram flow,sequence,…` sets the diagrams for **every** sub-task (default `flow`): Mermaid blocks in markdown, rendered SVG in HTML and artifacts. A diagram that doesn't apply to a sub-task is written as `n/a: <reason>`.
+- `--diagram flow,sequence,…` sets the diagrams for **every** sub-task (default `flow`): Mermaid blocks in markdown, rendered SVG in HTML and artifacts. A diagram that doesn't apply to a sub-task is written as `n/a: <reason>`. To draw them as explorable HTML with archify, use `/task-resolver:draw-diagrams`.
 - Record the chosen format in STATUS → *Plan format*, so re-renders after the plan review and `/task-resolver:update` keep it.
 
-**`--artifact`:** needs the Artifact tool in this session; without it, fall back to markdown and record why. Write the page sources under `planning/artifacts/`, publish one private artifact per sub-task plus an overview linking them, and record every URL in `planning/index.md` → *Views*. Republish changed pages to their same URLs after the review or a revision. Never put secrets in a page, and never share one unless the user asks.
+**`--artifact`:** needs the Artifact tool in this session; without it, fall back to markdown and record why. If the **archify** skill is available in this project (the playbook says how to check), draw every diagram with it under `planning/diagrams/` and inline its exported SVG in the pages; if it isn't, draw plain SVG and recommend the install once in the G2 gate block, without installing it. Write the page sources under `planning/artifacts/`, publish one private artifact per sub-task plus an overview linking them, and record every URL in `planning/index.md` → *Views*. Republish changed pages to their same URLs after the review or a revision. Never put secrets in a page, and never share one unless the user asks.
 
 **`--interact`:** navigation and status filter, collapsible sections, diagram tabs and step-through, and per-sub-task review notes with an export button. Review notes are input only: G2 still needs a real chat message.
 

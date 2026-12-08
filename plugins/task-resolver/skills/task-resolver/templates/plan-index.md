@@ -13,12 +13,13 @@ Status: ⬜ · ▶ · ✅ · ⟳ rework (changed by a revision after it was buil
 
 ## Views
 
-<only with --html or --artifact; otherwise delete this section>
+<only with --html, --artifact or archify diagrams; otherwise delete this section>
 
 | Page | HTML file / artifact URL |
 |---|---|
 | Overview | <[html/index.html](html/index.html) / https://claude.ai/…> |
 | 01 — <title> | <… / https://claude.ai/…> |
+| Diagrams (archify) | [diagrams/index.md](diagrams/index.md) |
 
 ## Revisions
 

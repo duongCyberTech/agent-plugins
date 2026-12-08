@@ -211,10 +211,10 @@ def links_and_refs():
                     report("ERROR", f, n, f"/task-resolver:{cmd} has no commands/{cmd}.md")
             if re.search(r"/trlr:|\.claude/skills/task-resolver", line):
                 report("ERROR", f, n, "stale path or command name (/trlr:, .claude/skills/task-resolver)")
-            for ref in re.findall(r"\$\{CLAUDE_PLUGIN_ROOT\}/([\w./-]+\.(?:md|sh|json))", line):
+            for ref in re.findall(r"\$\{CLAUDE_PLUGIN_ROOT\}/([\w./-]+\.(?:md|sh|json|py))", line):
                 if not (ROOT / ref).exists():
                     report("ERROR", f, n, f"${{CLAUDE_PLUGIN_ROOT}}/{ref} does not exist")
-            for ref in re.findall(r"\$\{CLAUDE_SKILL_DIR\}/([\w./-]+\.(?:md|sh|json))", line):
+            for ref in re.findall(r"\$\{CLAUDE_SKILL_DIR\}/([\w./-]+\.(?:md|sh|json|py))", line):
                 if not (SKILL_DIR / ref).exists():
                     report("ERROR", f, n, f"${{CLAUDE_SKILL_DIR}}/{ref} does not exist")
             if in_fence:

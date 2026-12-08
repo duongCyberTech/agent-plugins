@@ -32,6 +32,46 @@ check and the lint on those files, and record what already fails. "Pre-existing"
 not a guess. After the change, everything is judged **against the baseline**: no new failures, no
 new type errors, no new lint offences.
 
+## The checks tool
+
+The baseline, the one-at-a-time runs and the comparison are the same every time, so they are packaged in
+`${CLAUDE_PLUGIN_ROOT}/tools/checks.py` (Python 3, standard library only). It builds in no command: you
+pass it the profile's commands, and it runs them **in order, one at a time**, saves each one's output with
+secrets redacted, and refuses a second run while one is going.
+
+```bash
+# before the first edit: what already fails
+python3 <plugin root>/tools/checks.py baseline --store .claude/workflows/workspace/implementation/checks \
+  --test-cmd '<Test, one file> {file}' --test-file <test file> --test-file <test file> \
+  --check 'lint=<Lint> <files>' --check 'typecheck=<Type check>'
+
+# after a sub-task, after review fixes, and at the end: judged against the baseline
+python3 <plugin root>/tools/checks.py compare --store .claude/workflows/workspace/implementation/checks \
+  [--test-file <new test file>] [--check 'build=<Build>'] [--only <name>]
+```
+
+- `compare` with no other flags re-runs **everything the baseline recorded**. `--only lint` runs one check;
+  `--test-file` and `--check` add ones the baseline didn't have (a new check simply has to pass).
+- The verdict per check: *pass* · *fixed* · *pre-existing failure, nothing new* · **REGRESSION** (passed at
+  baseline) · **NEW OFFENCES** (it failed before too, but now reports lines it didn't) · **NEW CHECK FAILS**.
+  Offence lines are compared with line numbers and timings stripped, so code that only moved isn't "new".
+- It prints a markdown table to paste into the log, and ends `CHECKS-OK` (exit 0) or `CHECKS-FAIL` (exit 1).
+  Exit 2 is a usage error. The store keeps `baseline.json`, `latest.json` and `logs/`, and is archived with the task.
+- **UNCLEAR** means a check failed before and still fails, the tool found no `file:line` offence lines to
+  compare, and the output isn't the same. It counts as a failure until you have read both logs and said in
+  the implementation log what differs.
+- A command that holds a secret (a token in the environment, credentials in a URL) is stored redacted, so
+  `compare` can't re-run it from the store and asks for it again with `--check`. Better: keep secrets out of
+  commands, in the environment the profile already describes.
+- The baseline is taken once. Files you only later find you need are added at `compare` time, and their
+  first result is reported as *new*, so say in the log that they had no baseline.
+- `--cwd <dir>` runs the commands in a sub-project; `--timeout <s>` (default 900) stops a hung check and kills
+  its process group. After a timeout, look for leftovers before running again (see *Tests*).
+- Commands that must run in a container go in whole: `--check 'lint=docker compose exec -T web rubocop app/x.rb'`.
+
+Use it wherever a playbook says to run the tests, the lint or the CI-equivalent checks. Run a command by
+hand only when the tool can't express it (an interactive runner, say), and record why.
+
 ## Tests
 
 - Run test files **one at a time**, never several runs in parallel or in the background. Stacked
